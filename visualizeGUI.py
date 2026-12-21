@@ -21,32 +21,25 @@ class Cell:
 
 
 class MyPlayingFieldBoxFrame(customtkinter.CTkFrame):
-    def __init__(self, master, button_command):
+    def __init__(self, master, button_command, nr_colors):
         super().__init__(master)
 
         self.buttons = []
 
         '''
-        parameters for buttons 2x2 grid
-        "Name on button-- | row | column | value--(on start)
+        Create the board dynamically:
         '''
-        playing_field_buttons = [
-            ("Button 11", 0, 0, 0),
-            ("Button 12", 0, 1, 0),
-            ("Button 21", 1, 0, 0),
-            ("Button 22", 1, 1, 0),
-        ]
 
-        for text, row, col, value in playing_field_buttons:
-            cell = Cell(value, row, col)
-
-            button = customtkinter.CTkButton(self, text=text)
-            button.cell = cell   # attach the Cell object to the button!!!
-
-            button.configure(command=lambda b=button: button_command(b))
-            button.grid(row=row, column=col, padx=5, pady=5)
-
-            self.buttons.append(button)
+        for row in range(nr_colors):
+            for col in range(nr_colors):
+                cell = Cell(0, row, col)
+                button = customtkinter.CTkButton(self, text=f"Button {row}{col}", width = 50, height = 50)
+                button.configure(
+                    command = lambda b=button: button_command(b)
+                )
+                button.grid(row=row, column=col, padx = 5, pady = 5)
+                
+                self.buttons.append(button)
 
 
 class ActionButtonFrame(customtkinter.CTkFrame):
@@ -93,7 +86,8 @@ class App(customtkinter.CTk):
         self.grid_columnconfigure(0, weight=1)
         self.grid_columnconfigure(1, weight=1)
 
-        self.playing_field_frame = MyPlayingFieldBoxFrame(self, self.paint_button_and_change_name)
+        self.n = 4 # change later!!!
+        self.playing_field_frame = MyPlayingFieldBoxFrame(self, self.paint_button_and_change_name, self.n)
         self.playing_field_frame.grid(row=0, column=0, padx=20, pady=20, sticky="nsew")
 
         # If I go over to my action frame and click, then we execute the function connected with this type of button.
