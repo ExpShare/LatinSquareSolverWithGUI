@@ -42,6 +42,12 @@ class MyPlayingFieldBoxFrame(customtkinter.CTkFrame):
                 self.buttons.append(button)
 
 
+class CellButton(customtkinter.CTkButton):
+    def __init__(self, master, cell, button_width, button_height):
+        super().__init__(master)
+        button = self.(text=f"Button {row}{col}", width = button_width, height = button_height)
+
+
 class ActionButtonFrame(customtkinter.CTkFrame):
     def __init__(self, master, action_command):
         super().__init__(master)
